@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="الموقع الرسمي لمشروع مملكة أفريقستان العربية الإسلامية: التعريف بالمملكة الرقمية وطلب العضوية الرقمية.">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="https://kingdomofafricistan-dot.github.io/AFR-/">
+    <meta property="og:title" content="مملكة أفريقستان العربية الإسلامية">
+    <meta property="og:description" content="الموقع الرسمي لمشروع مملكة أفريقستان العربية الإسلامية وطلبات العضوية الرقمية.">
+    <title>مملكة أفريقستان العربية الإسلامية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        * {margin: 0; padding: 0; box-sizing: border-box;}
+        body {font-family: 'Cairo', sans-serif; background: #000; color: #fff;}
+        .hero {
+            background: linear-gradient(180deg, #0a2e1a 0%, #000000 100%);
+            text-align: center;
+            padding: 80px 20px 40px;
+            border-bottom: 3px solid #d4af37;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            color: #d4af37;
+            font-weight: 900;
+            line-height: 1.4;
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+        }
+        .hero p {font-size: 1.3rem; color: #fff; margin-top: 20px;}
+        .container {max-width: 900px; margin: 0 auto; padding: 20px; background: #000;}
+        .section {margin: 40px 0; padding: 0 15px;}
+        .section-title {
+            color: #d4af37;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            padding-right: 15px;
+            border-right: 5px solid #d4af37;
+        }
+        .card {
+            background: #0a0a0a;
+            border: 1px solid #333;
+            border-radius: 15px;
+            padding: 30px;
+            font-size: 1.1rem;
+            line-height: 2;
+        }
+        .card strong {color: #d4af37;}
+        .pricing-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 1.1rem;
+        }
+        .pricing-table th, .pricing-table td {
+            border: 1px solid #d4af37;
+            padding: 15px;
+            text-align: center;
+        }
+        .pricing-table th {background: #d4af37; color: #000; font-weight: 700;}
+        .pricing-table tr {background: #0a0a0a;}
+        .note {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-right: 4px solid #d4af37;
+            font-size: 1rem;
+        }
+        .note strong {color: #d4af37;}
+        .alert {
+            background: #4a0e0e;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 2px solid #ff4444;
+            text-align: center;
+            font-weight: 700;
+        }
+        .legal-box {
+            background: #0a2e1a;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 2px solid #d4af37;
+        }
+        .pay-btn {
+            background: #0070ba;
+            color: #fff;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            font-family: 'Cairo';
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            margin: 10px 0;
+        }
+        .pay-btn-egp {background: #e30613;}
+        .form-group {margin-bottom: 20px;}
+        .form-group label {display: block; color: #d4af37; font-weight: 600; margin-bottom: 8px;}
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #444;
+            border-radius: 8px;
+            background: #0a0a0a;
+            color: #fff;
+            font-family: 'Cairo';
+            font-size: 1rem;
+        }
+        .btn {
+            background: #d4af37;
+            color: #000;
+            padding: 18px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            font-family: 'Cairo';
+        }
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #777;
+            border-top: 1px solid #333;
+            margin-top: 40px;
+            font-size: 0.9rem;
+        }
+        .footer .legal-disclaimer {
+            max-width: 900px;
+            margin: 15px auto 0;
+            color: #aaa;
+            line-height: 1.9;
+        }
+        @media (max-width: 600px) {
+            .hero {padding: 55px 15px 30px;}
+            .hero h1 {font-size: 2.25rem;}
+            .hero p {font-size: 1rem;}
+            .container {padding: 12px;}
+            .section {margin: 28px 0; padding: 0 4px;}
+            .section-title {font-size: 1.55rem; margin-bottom: 18px;}
+            .card {padding: 16px; font-size: 0.98rem;}
+            .legal-box {padding: 17px;}
+            .pricing-table {font-size: 0.78rem;}
+            .pricing-table th, .pricing-table td {padding: 7px 4px; overflow-wrap: anywhere;}
+            .pay-btn {font-size: 1rem; padding: 13px 10px;}
+            .btn {font-size: 1.1rem; padding: 15px;}
+        }
+    </style>
+</head>
+<body>
+<div class="hero">
+    <h1>مملكة<br>أفريقستان<br>العربية<br>الإسلامية</h1>
+    <p>دولة معلنة من طرف واحد</p>
+</div>
+
+<div class="container">
+    <div class="section">
+        <h2 class="section-title">إعلان الاستقلال</h2>
+        <div class="card">
+            نعلن نحن شعب مملكة أفريقستان عن قيام <strong>مملكة أفريقستان العربية الإسلامية</strong> ككيان سياسي وحكومة انتقالية.
+            <br><br>
+            تطالب المملكة بالسيادة الفعلية على <strong>إقليم بئر طويل</strong> غير المطالب به دولياً، وتسعى لنيل الاعتراف الدولي وفقاً لميثاق الأمم المتحدة والقانون الدولي.
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">الوضع القانوني للمملكة</h2>
+        <div class="legal-box">
+            <strong style="font-size: 1.3rem;">مشروع مملكة أفريقستان - دولة هجينة</strong>
+            <br><br>
+            <strong>المرحلة الأولى: الدولة الرقمية</strong><br>
+            مملكة أفريقستان حالياً هي "مجتمع رقمي سيادي" و "دولة افتراضية" لها حكومة وشعب وعملة وجنسية. جميع الوثائق الصادرة تعتبر <strong>وثائق عضوية رسمية في المجتمع الرقمي لمملكة أفريقستان.</strong>
+            <br><br>
+            <strong>المرحلة الثانية: الدولة الواقعية</strong><br>
+            تسعى الحكومة الانتقالية لتطبيق السيادة على إقليم بئر طويل والحصول على اعتراف الأمم المتحدة. في حال تحقق ذلك، تتحول جميع وثائق العضوية الرقمية إلى وثائق سفر وجنسية رسمية تلقائياً.
+            <br><br>
+            <strong>في حال تعذر قيام الدولة على أرض الواقع:</strong><br>
+            تستمر مملكة أفريقستان كـ <strong>"دولة رقمية ذات سيادة"</strong> ولها كامل الحقوق. تظل جميع الوثائق سارية كإثبات عضوية ومواطنة رقمية، ويستمر المشروع في التوسع اقتصادياً وسياسياً في العالم الرقمي. <strong>لا يحق لأي عضو المطالبة باسترداد الرسوم لأنها كانت مقابل العضوية الرقمية والخدمات المقدمة.</strong>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">رسوم العضوية والجنسية</h2>
+        <div class="card">
+            <table class="pricing-table">
+                <tr>
+                    <th>نوع العضوية</th>
+                    <th>للأجانب</th>
+                    <th>للعرب</th>
+                    <th>مدة الإصدار</th>
+                </tr>
+                <tr>
+                    <td><strong>مواطن عادي</strong></td>
+                    <td>$5 USD</td>
+                    <td>245 جنيه مصري</td>
+                    <td>7-14 يوم</td>
+                </tr>
+                <tr>
+                    <td><strong>مواطن سريع</strong></td>
+                    <td>$15 USD</td>
+                    <td>735 جنيه مصري</td>
+                    <td>3 أيام عمل</td>
+                </tr>
+                <tr>
+                    <td><strong>مواطن VIP</strong></td>
+                    <td>$23 USD</td>
+                    <td>1,127 جنيه مصري</td>
+                    <td>نفس اليوم</td>
+                </tr>
+            </table>
+
+            <div class="alert">
+                ⚠️ تنبيه: لن يتم النظر في أي طلب قبل إتمام عملية الدفع وإرفاق رقم العملية
+            </div>
+
+            <div class="note">
+                <strong>تنبيه قانوني:</strong> الوثيقة الصادرة هي <strong>"شهادة مواطنة رقمية رسمية"</strong> في مجتمع مملكة أفريقستان. تصبح <strong>"وثيقة سفر رسمية"</strong> فقط بعد الحصول على اعتراف دولي من الأمم المتحدة.
+                <br><br>
+                <strong>الدفع بالجنيه المصري للمواطنين العرب</strong> دعماً للاقتصاد المصري وزيادة الطلب على العملة الوطنية.
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">خطوات الحصول على المواطنة</h2>
+        <div class="card">
+            <p><strong>الخطوة 1: الدفع</strong></p>
+            <p>اختر عضويتك وادفع عبر PayPal. احتفظ برقم العملية:</p>
+
+            <a href="https://www.paypal.com/paypalme/kingdomofafricistan/5USD" target="_blank" rel="noopener noreferrer" class="pay-btn">💵 دفع 5$ - مواطن عادي</a>
+            <a href="https://www.paypal.com/paypalme/kingdomofafricistan/15USD" target="_blank" rel="noopener noreferrer" class="pay-btn">💵 دفع 15$ - مواطن سريع</a>
+            <a href="https://www.paypal.com/paypalme/kingdomofafricistan/23USD" target="_blank" rel="noopener noreferrer" class="pay-btn">💵 دفع 23$ - مواطن VIP</a>
+
+            <a href="https://www.paypal.com/paypalme/kingdomofafricistan/245" target="_blank" rel="noopener noreferrer" class="pay-btn pay-btn-egp">🇪🇬 دفع 245 جنيه - عادي</a>
+            <a href="https://www.paypal.com/paypalme/kingdomofafricistan/735" target="_blank" rel="noopener noreferrer" class="pay-btn pay-btn-egp">🇪🇬 دفع 735 جنيه - سريع</a>
+            <a href="https://www.paypal.com/paypalme/kingdomofafricistan/1127" target="_blank" rel="noopener noreferrer" class="pay-btn pay-btn-egp">🇪🇬 دفع 1,127 جنيه - VIP</a>
+
+            <div class="note" style="margin-top:20px;">
+                <strong>للدفع من مصر:</strong> يمكن التحويل على فودافون كاش 01023206801 ثم كتابة رقم العملية في الفورم.
+            </div>
+
+            <p style="margin-top:30px;"><strong>الخطوة 2: املأ الفورم</strong></p>
+
+            <form action="https://formsubmit.co/kingdomofafricistan@gmail.com" method="POST" style="margin-top:20px;">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_subject" value="طلب مواطنة مدفوع - مملكة أفريقستان">
+                <input type="hidden" name="_template" value="table">
+
+                <div class="form-group">
+                    <label>رقم عملية الدفع PayPal / فودافون كاش *</label>
+                    <input type="text" name="رقم عملية الدفع" placeholder="مثال: 5NW12345AB6789012" required>
+                </div>
+
+                <div class="form-group">
+                    <label>نوع العضوية المدفوعة *</label>
+                    <select name="نوع العضوية المدفوعة" required>
+                        <option value="">اختر النوع الذي دفعته</option>
+                        <option value="مواطن عادي - 5 دولار / 245 جنيه">مواطن عادي - 5 دولار / 245 جنيه</option>
+                        <option value="مواطن سريع - 15 دولار / 735 جنيه">مواطن سريع - 15 دولار / 735 جنيه</option>
+                        <option value="مواطن VIP - 23 دولار / 1127 جنيه">مواطن VIP - 23 دولار / 1127 جنيه</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" name="الاسم الكامل" placeholder="الاسم الكامل" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="email" name="البريد الإلكتروني" placeholder="البريد الإلكتروني" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" name="دولة الإقامة الحالية" placeholder="دولة الإقامة الحالية" required>
+                </div>
+
+                <div class="form-group">
+                    <textarea name="لماذا تريد الانضمام لمملكة أفريقستان؟" rows="3" placeholder="لماذا تريد الانضمام لمملكة أفريقستان؟" required></textarea>
+                </div>
+
+                <button type="submit" class="btn">إرسال طلب المواطنة بعد الدفع</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    <p>حقوق النشر © 2026 حكومة مملكة أفريقستان الانتقالية</p>
+    <p>مملكة أفريقستان مشروع دولة هجينة رقمية/واقعية. بدفعك الرسوم فأنت توافق على الشروط.</p>
+    <p class="legal-disclaimer"><strong>تنويه قانوني:</strong> تُعد الوثائق الصادرة عن مملكة أفريقستان العربية الإسلامية وثائق رسمية داخلية خاصة بالمملكة، ولا يجوز استخدامها خارج نطاقها أو اعتبارها وثائق سفر أو إثبات جنسية معترفًا بها دوليًا، إلا بعد تحقق الاعتراف الدولي بالمملكة واستكمال الإجراءات القانونية اللازمة.</p>
+</div>
+</body>
+</html>
