@@ -323,7 +323,8 @@
         put('cash-' + key, amount);
         const option = document.getElementById('option-' + key);
         const label = key === 'ordinary' ? 'عادي' : key === 'fast' ? 'سريع' : 'VIP';
-        if (option) option.textContent = 'مواطن ' + label + ' - 
+        if (option) option.textContent = 'مواطن ' + label + ' - ' + String.fromCharCode(36) + usdPrices[key] + ' / ' + fmt.format(amount) + ' جنيه';
+      }
       if (status) status.textContent = 'سعر الصرف المرجعي: 1 دولار = ' + Number(rate).toFixed(2) +
         ' جنيه مصري — تاريخ السعر: ' + (data.date || 'غير محدد') + ' (المصدر: Frankfurter).';
     } catch (error) {
