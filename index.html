@@ -200,19 +200,19 @@
                 <tr>
                     <td><strong>مواطن عادي</strong></td>
                     <td>$5 USD</td>
-                    <td>245 جنيه مصري</td>
+                    <td><span id="egp-ordinary">245</span> جنيه مصري</td>
                     <td>7-14 يوم</td>
                 </tr>
                 <tr>
                     <td><strong>مواطن سريع</strong></td>
                     <td>$15 USD</td>
-                    <td>735 جنيه مصري</td>
+                    <td><span id="egp-fast">735</span> جنيه مصري</td>
                     <td>3 أيام عمل</td>
                 </tr>
                 <tr>
                     <td><strong>مواطن VIP</strong></td>
                     <td>$23 USD</td>
-                    <td>1,127 جنيه مصري</td>
+                    <td><span id="egp-vip">1,127</span> جنيه مصري</td>
                     <td>نفس اليوم</td>
                 </tr>
             </table>
@@ -239,9 +239,9 @@
             <a href="https://www.paypal.com/paypalme/kingdomofafricistan/15USD" target="_blank" rel="noopener noreferrer" class="pay-btn">💵 دفع 15$ - مواطن سريع</a>
             <a href="https://www.paypal.com/paypalme/kingdomofafricistan/23USD" target="_blank" rel="noopener noreferrer" class="pay-btn">💵 دفع 23$ - مواطن VIP</a>
 
-            <a href="https://www.paypal.com/paypalme/kingdomofafricistan/245" target="_blank" rel="noopener noreferrer" class="pay-btn pay-btn-egp">🇪🇬 دفع 245 جنيه - عادي</a>
-            <a href="https://www.paypal.com/paypalme/kingdomofafricistan/735" target="_blank" rel="noopener noreferrer" class="pay-btn pay-btn-egp">🇪🇬 دفع 735 جنيه - سريع</a>
-            <a href="https://www.paypal.com/paypalme/kingdomofafricistan/1127" target="_blank" rel="noopener noreferrer" class="pay-btn pay-btn-egp">🇪🇬 دفع 1,127 جنيه - VIP</a>
+            <button type="button" class="pay-btn pay-btn-egp" onclick="copyVodafoneCash()">🇪🇬 تحويل <span id="cash-ordinary">245</span> جنيه - عادي عبر فودافون كاش</button>
+            <button type="button" class="pay-btn pay-btn-egp" onclick="copyVodafoneCash()">🇪🇬 تحويل <span id="cash-fast">735</span> جنيه - سريع عبر فودافون كاش</button>
+            <button type="button" class="pay-btn pay-btn-egp" onclick="copyVodafoneCash()">🇪🇬 تحويل <span id="cash-vip">1,127</span> جنيه - VIP عبر فودافون كاش</button>
 
             <div class="note" style="margin-top:20px;">
                 <strong>للدفع من مصر:</strong> يمكن التحويل على فودافون كاش 01023206801 ثم كتابة رقم العملية في الفورم.
@@ -263,9 +263,9 @@
                     <label>نوع العضوية المدفوعة *</label>
                     <select name="نوع العضوية المدفوعة" required>
                         <option value="">اختر النوع الذي دفعته</option>
-                        <option value="مواطن عادي - 5 دولار / 245 جنيه">مواطن عادي - 5 دولار / 245 جنيه</option>
-                        <option value="مواطن سريع - 15 دولار / 735 جنيه">مواطن سريع - 15 دولار / 735 جنيه</option>
-                        <option value="مواطن VIP - 23 دولار / 1127 جنيه">مواطن VIP - 23 دولار / 1127 جنيه</option>
+                        <option id="option-ordinary" value="مواطن عادي">مواطن عادي - 5 دولار / 245 جنيه</option>
+                        <option id="option-fast" value="مواطن سريع">مواطن سريع - 15 دولار / 735 جنيه</option>
+                        <option id="option-vip" value="مواطن VIP">مواطن VIP - 23 دولار / 1127 جنيه</option>
                     </select>
                 </div>
 
@@ -296,5 +296,54 @@
     <p>مملكة أفريقستان مشروع دولة هجينة رقمية/واقعية. بدفعك الرسوم فأنت توافق على الشروط.</p>
     <p class="legal-disclaimer"><strong>تنويه قانوني:</strong> تُعد الوثائق الصادرة عن مملكة أفريقستان العربية الإسلامية وثائق رسمية داخلية خاصة بالمملكة، ولا يجوز استخدامها خارج نطاقها أو اعتبارها وثائق سفر أو إثبات جنسية معترفًا بها دوليًا، إلا بعد تحقق الاعتراف الدولي بالمملكة واستكمال الإجراءات القانونية اللازمة.</p>
 </div>
+
+<div class="note" id="exchange-status" style="max-width:900px;margin:20px auto;text-align:center;">جارٍ جلب سعر الصرف المرجعي...</div>
+<script>
+(() => {
+  const usdPrices = { ordinary: 5, fast: 15, vip: 23 };
+  const fmt = new Intl.NumberFormat('ar-EG', { maximumFractionDigits: 0 });
+  const put = (id, n) => { const el = document.getElementById(id); if (el) el.textContent = fmt.format(n); };
+  async function updatePrices() {
+    const status = document.getElementById('exchange-status');
+    try {
+      const response = await fetch('https://api.frankfurter.dev/v2/rate/USD/EGP', { cache: 'no-store' });
+      if (!response.ok) throw new Error('Rate service unavailable');
+      const data = await response.json();
+      if (!Number.isFinite(data.rate) || data.rate <= 0) throw new Error('Invalid rate');
+      const rate = data.rate;
+      const amounts = {
+        ordinary: Math.round(usdPrices.ordinary * rate),
+        fast: Math.round(usdPrices.fast * rate),
+        vip: Math.round(usdPrices.vip * rate)
+      };
+      for (const [key, amount] of Object.entries(amounts)) {
+        put('egp-' + key, amount);
+        put('cash-' + key, amount);
+        const option = document.getElementById('option-' + key);
+        const label = key === 'ordinary' ? 'عادي' : key === 'fast' ? 'سريع' : 'VIP';
+        if (option) option.textContent = 'مواطن ' + label + ' - 
+</html>
+ + usdPrices[key] + ' / ' + fmt.format(amount) + ' جنيه';
+      }
+      if (status) status.textContent = 'سعر الصرف المرجعي: 1 دولار = ' + Number(rate).toFixed(2) +
+        ' جنيه مصري — تاريخ السعر: ' + (data.date || 'غير محدد') + ' (المصدر: Frankfurter).';
+    } catch (error) {
+      if (status) status.textContent = 'تعذّر تحديث سعر الصرف الآن؛ الأسعار المعروضة أرقام احتياطية وقد لا تكون محدثة. حاول لاحقًا.';
+      console.error('Exchange rate update failed:', error);
+    }
+  }
+  window.copyVodafoneCash = async function() {
+    const number = '01023206801';
+    try {
+      await navigator.clipboard.writeText(number);
+      alert('تم نسخ رقم فودافون كاش: ' + number + '\\nحوّل المبلغ الظاهر للعضوية التي اخترتها، ثم أدخل رقم العملية في النموذج.');
+    } catch (error) {
+      alert('رقم فودافون كاش: ' + number + '\\nحوّل المبلغ الظاهر للعضوية التي اخترتها، ثم أدخل رقم العملية في النموذج.');
+    }
+  };
+  updatePrices();
+  setInterval(updatePrices, 30 * 60 * 1000);
+})();
+</script>
 </body>
 </html>
