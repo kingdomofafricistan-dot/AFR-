@@ -253,7 +253,44 @@
         :where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #e2c46d;outline-offset:3px}
         #main-content{scroll-margin-top:18px}
         @media(prefers-reduced-motion:reduce){.welcome-message{animation:none!important}}
-    </style>
+    
+        /* Formal institutional visual system: restrained corners and clear hierarchy */
+        :root{--official-navy:#102b3a;--official-green:#1d5b43;--official-gold:#b99a55;--official-line:#d9ded9}
+        body{background:#f1f3f1!important;color:#24343b}
+        .hero{position:relative;background:linear-gradient(115deg,#0b2635 0%,#17483b 100%)!important;border-bottom:4px solid var(--official-gold);padding:64px 20px 42px}
+        .hero:after{content:"";display:block;width:72px;height:2px;background:var(--official-gold);margin:22px auto 0}
+        .hero h1{font-size:clamp(2.15rem,5vw,3.25rem);letter-spacing:0;text-shadow:none}
+        .hero p{font-size:1.05rem;color:#e0e8e4}
+        .container{max-width:1080px!important;background:transparent!important}
+        .section{margin:30px 0!important;padding:0!important}
+        .section-title{font-size:clamp(1.35rem,3vw,1.8rem)!important;color:var(--official-navy)!important;border-right:4px solid var(--official-gold)!important;padding:4px 14px 4px 0!important;margin-bottom:17px!important}
+        .card,.legal-box,.note,.alert,.form-card,.showcase,.showcase-card{border-radius:4px!important;box-shadow:0 3px 12px rgba(15,35,42,.055)!important}
+        .card{background:#fff!important;border:1px solid var(--official-line)!important;padding:25px!important;color:#33454c}
+        .card strong,.note strong{color:var(--official-green)}
+        .legal-box{background:#f8faf8!important;color:#30423b!important;border:1px solid #b9c9be!important;border-right:4px solid var(--official-green)!important}
+        .note{background:#f4f6f4!important;color:#3d4d50!important;border:1px solid #dce2dd!important;border-right:3px solid var(--official-gold)!important}
+        .alert{background:#fff8ed!important;color:#6c4d20!important;border:1px solid #e8d3ae!important;border-right:4px solid #bd8b3c!important}
+        .pay-btn,.btn{border-radius:3px!important;box-shadow:none!important;font-weight:800;letter-spacing:0}
+        .pay-btn{padding:13px 18px!important;margin:9px 0!important}
+        .pay-btn:not(.pay-btn-egp){background:#174b3a!important;border:1px solid #174b3a!important}
+        .pay-btn-egp{background:#a52b32!important;border:1px solid #a52b32!important}
+        .btn{background:#174b3a!important;color:#fff!important;border:1px solid #174b3a!important;padding:15px 20px!important}
+        .form-group{margin-bottom:17px!important}
+        .form-group label{color:#243f36!important;font-weight:800}
+        .form-group input,.form-group select,.form-group textarea{background:#fff!important;color:#25363b!important;border:1px solid #cbd4ce!important;border-radius:3px!important;padding:13px!important}
+        .form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:2px solid #b7c9bb!important;border-color:#527a61!important}
+        .showcase{background:#102b32!important;border:1px solid #c1a96e!important;padding:24px!important}
+        .showcase-card{background:#173a36!important;border:1px solid #45665b!important}
+        .photo-frame,.showcase-photo{border-radius:2px!important}
+        .footer{background:#0b202b!important;border-top:3px solid var(--official-gold)!important}
+        .welcome-message{border-radius:4px!important}
+        @media(max-width:600px){
+          .hero{padding:48px 16px 32px!important}
+          .card{padding:18px!important}
+          .section{margin:24px 0!important}
+          .pay-btn,.btn{font-size:1rem!important}
+        }
+</style>
 </head>
 <body id="page-top">
 <a class="skip-link" href="#main-content">تجاوز إلى المحتوى الرئيسي</a>
